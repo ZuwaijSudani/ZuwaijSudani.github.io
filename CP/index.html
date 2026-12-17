@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم الزويج السوداني</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--gold:#d4a02a;--goldL:#f5d56b;--goldD:#9c7116;--cream:#fbf6e7;--cream2:#f2e8c8;--red:#d7141a;--green:#0b8a38;--blue:#1d6fd6;--muted:#7a7260;--line:rgba(212,160,42,.3);--shadow:0 12px 36px rgba(37,27,5,.08)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Cairo,system-ui,sans-serif;background:var(--cream);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.hidden{display:none!important}
+.boot,.authscreen{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(800px 420px at 50% -10%,#5a4317,transparent 65%),linear-gradient(160deg,#080808,#241a08);color:var(--goldL)}
+.authcard{width:min(430px,100%);background:#fffaf0;color:var(--ink);border:1px solid var(--gold);border-radius:26px;padding:28px;box-shadow:0 30px 90px #0008;text-align:center}.authcard img{width:82px;height:82px;object-fit:cover;border-radius:22px;margin:auto}.brand{font:700 2rem 'Aref Ruqaa';color:var(--goldD);margin:8px}.muted{color:var(--muted);font-size:.88rem}.field{display:block;text-align:right;margin:12px 0}.field span{display:block;font-weight:700;font-size:.85rem;margin-bottom:5px}input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink)}textarea{min-height:90px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #d4a02a55;border-color:var(--gold)}
+.btn{border:0;border-radius:11px;padding:10px 16px;background:var(--ink);color:var(--goldL);font-weight:800}.btn.gold{background:linear-gradient(135deg,var(--goldL),var(--gold),var(--goldD));color:#171006}.btn.ghost{background:white;color:var(--ink);border:1px solid var(--line)}.btn.red{background:var(--red);color:white}.btn.green{background:var(--green);color:white}.btn.sm{padding:6px 10px;font-size:.8rem}.btn:disabled{opacity:.55;cursor:wait}
+.layout{display:flex;min-height:100vh}.sidebar{width:270px;flex:0 0 270px;background:var(--ink);color:#eadfbe;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.sidebrand{display:flex;align-items:center;gap:10px;padding:18px;border-bottom:1px solid #d4a02a44;font:700 1.4rem 'Aref Ruqaa';color:var(--goldL)}.sidebrand img{width:45px;height:45px;border-radius:12px}.nav{padding:12px;overflow:auto;flex:1}.nav button{display:flex;align-items:center;gap:11px;width:100%;padding:11px 13px;border:0;border-radius:12px;background:transparent;color:#cbbf9d;text-align:right;font-weight:700;margin:3px 0}.nav button:hover{background:#d4a02a22}.nav button.active{background:linear-gradient(135deg,var(--goldL),var(--gold));color:var(--ink)}.nav .ico{width:24px;text-align:center;font-size:1.1rem}.sidefoot{padding:14px;text-align:center;border-top:1px solid #d4a02a33;color:#82775d;font-size:.78rem}
+.main{min-width:0;flex:1}.topbar{height:70px;background:#fff;display:flex;align-items:center;gap:14px;padding:0 24px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.topbar h1{font:700 1.2rem 'Reem Kufi';margin:0;flex:1}.who{font-size:.83rem;color:var(--muted)}.hamb{display:none;border:0;background:none;font-size:1.5rem}.content{padding:24px;max-width:1500px;margin:auto}.welcome{background:linear-gradient(120deg,#17130a,#3b2a0b);color:#fff2c5;padding:22px 26px;border-radius:20px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:15px}.welcome h2{font:700 1.5rem 'Reem Kufi';margin:0 0 5px}.welcome p{margin:0;color:#d9c99f}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat,.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:var(--shadow)}.stat{display:flex;align-items:center;gap:13px}.stat .icon{width:47px;height:47px;border-radius:14px;background:var(--cream2);display:grid;place-items:center;font-size:1.45rem}.stat strong{display:block;font:700 1.65rem 'Reem Kufi';line-height:1.3}.stat small{color:var(--muted)}.section-title{font:700 1.1rem 'Reem Kufi';margin:24px 0 11px;display:flex;align-items:center;gap:9px}.section-title:before{content:'';height:21px;width:4px;border-radius:5px;background:var(--gold)}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.bar{height:14px;border-radius:99px;background:#f2e8c8;overflow:hidden;display:flex;margin:14px 0}.bar span:first-child{background:#2675ca}.bar span:last-child{background:#d98ab0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;align-items:center}.toolbar input,.toolbar select{max-width:240px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:white}.tbl{width:100%;border-collapse:collapse;min-width:720px}.tbl th{background:var(--cream2);text-align:right;padding:12px;font-size:.82rem}.tbl td{padding:11px 12px;border-top:1px solid #eee3c8;font-size:.88rem;vertical-align:middle}.tbl tr:hover td{background:#fffcf5}.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:.75rem;font-weight:800;background:#eee;color:#555}.pill.green{background:#e2f4e7;color:#087b32}.pill.red{background:#fde7e7;color:#b10f18}.pill.gold{background:#fff0c6;color:#8c6411}.pill.blue{background:#e5efff;color:#1859a8}
+.actions{display:flex;gap:5px;flex-wrap:wrap}.empty,.loading{padding:36px;text-align:center;color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px;border-bottom:1px solid var(--line)}.tabs button{background:transparent;border:0;padding:10px 14px;color:var(--muted);font-weight:800;border-bottom:3px solid transparent}.tabs button.active{color:var(--ink);border-color:var(--gold)}
+.notice{background:#fff4d5;border:1px solid var(--gold);padding:12px 14px;border-radius:12px;margin-bottom:14px;font-size:.88rem}.toastbox{position:fixed;bottom:20px;left:20px;z-index:99;display:grid;gap:8px}.toast{background:#17130a;color:#ffe9a5;padding:11px 17px;border-radius:12px;box-shadow:var(--shadow)}.toast.error{background:var(--red);color:white}
+.modalbg{position:fixed;inset:0;background:#0009;z-index:40;display:grid;place-items:center;padding:15px}.modal{background:var(--cream);border:1px solid var(--gold);border-radius:20px;width:min(700px,100%);max-height:90vh;overflow:auto;padding:20px}.modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.modalhead h3{margin:0;font:700 1.1rem 'Reem Kufi'}.close{border:0;background:transparent;font-size:1.5rem}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:850px){.sidebar{position:fixed;z-index:30;right:0;transform:translateX(105%);transition:.25s}.sidebar.open{transform:translateX(0)}.hamb{display:block}.content{padding:14px}.topbar{padding:0 14px}.who{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}}@media(max-width:480px){.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:11px;gap:8px}.stat .icon{width:38px;height:38px}.stat strong{font-size:1.25rem}.stat small{font-size:.72rem}.content{padding:10px}.welcome{padding:17px}.topbar h1{font-size:1rem}}
+
+/* ===== نفس هوية الصفحة الرئيسية للموقع ===== */
+:root{--gold-l:#f5d56b;--gold-d:#9c7116;--r:20px}
+html{scroll-behavior:smooth}body{line-height:1.8;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Reem Kufi','Cairo',sans-serif}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.boot,.authscreen{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 50% -10%,rgba(212,160,42,.42),transparent 60%),radial-gradient(600px 400px at 100% 100%,rgba(215,20,26,.18),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(11,138,56,.22),transparent 60%),linear-gradient(180deg,#000,#1b1405)}
+.boot::after,.authscreen::after,.welcome::after{content:"";position:absolute;inset:auto 0 0 0;height:26px;background:linear-gradient(135deg,var(--gold) 25%,transparent 25%) -13px 0,linear-gradient(225deg,var(--gold) 25%,transparent 25%) -13px 0,linear-gradient(315deg,var(--red) 25%,transparent 25%),linear-gradient(45deg,var(--red) 25%,transparent 25%);background-size:26px 26px;background-color:#050505;opacity:.9;pointer-events:none}
+.authcard{position:relative;z-index:1;border-radius:28px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.authcard img{width:96px;height:96px;border-radius:26px;box-shadow:0 0 0 1px rgba(245,213,107,.35),0 14px 44px rgba(212,160,42,.45);animation:float 6s ease-in-out infinite}
+.brand{font-family:'Aref Ruqaa',serif}
+.btn{border-radius:14px;transition:.2s}.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn.gold{box-shadow:0 8px 22px rgba(212,160,42,.35)}
+.sidebar{background:linear-gradient(180deg,#000,#1b1405);border-inline-end:1px solid rgba(212,160,42,.25)}
+.sidebrand{font-family:'Aref Ruqaa',serif;font-size:1.5rem}.sidebrand img{box-shadow:0 0 0 1px rgba(245,213,107,.35)}
+.nav button.active{background:linear-gradient(135deg,var(--gold-l),var(--gold),var(--gold-d));box-shadow:0 6px 18px rgba(212,160,42,.3)}
+.topbar{background:rgba(11,11,11,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,160,42,.25);color:var(--gold-l)}
+.topbar h1{color:var(--gold-l)}.who{color:#e9dfc2}.hamb{color:var(--gold-l)}
+.topbar .btn.ghost{background:transparent;color:var(--gold-l);border:1.5px solid var(--gold)}.topbar .btn.ghost:hover{background:rgba(212,160,42,.15)}
+.welcome{position:relative;overflow:hidden;padding-bottom:40px;background:radial-gradient(700px 300px at 50% -20%,rgba(212,160,42,.42),transparent 60%),linear-gradient(180deg,#000,#1b1405);border:1px solid rgba(212,160,42,.4)}
+.welcome h2{font-family:'Aref Ruqaa',serif;font-size:1.9rem;color:var(--gold-l);text-shadow:0 4px 30px rgba(212,160,42,.4)}
+.welcome::after{height:14px;background-size:14px 14px;background-position:-7px 0,-7px 0,0 0,0 0}
+.stat,.card,.tablewrap{border:1px solid rgba(212,160,42,.35);border-radius:var(--r)}
+.stat{transition:.25s}.stat:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(156,113,22,.16)}
+.stat .icon{background:var(--ink);color:var(--gold-l)}
+.section-title:before{background:linear-gradient(180deg,var(--gold-l),var(--gold-d))}
+.welcome,.stat,.card,.tablewrap,.notice{animation:rise .5s both}
+.tabs button.active{border-image:linear-gradient(90deg,var(--gold-l),var(--gold),var(--gold-d)) 1}
+.modal{border-radius:24px}
+.cpfoot{background:#000;color:#bdb396;padding:30px 16px 22px;text-align:center;margin-top:30px;border-top:1px solid rgba(212,160,42,.25)}
+.cpfoot img{width:52px;height:52px;border-radius:14px;margin:0 auto 8px}.cpfoot strong{color:var(--gold-l);font-family:'Reem Kufi',sans-serif}
+.dev{direction:ltr;margin-top:8px;font-size:.95rem;letter-spacing:1px}.dev a{color:var(--gold);font-weight:800;text-decoration:underline}
+/* ملفات التحميل */
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.dcard{background:#fff;border:1px solid rgba(212,160,42,.35);border-radius:var(--r);padding:20px;position:relative;transition:.25s;animation:rise .5s both}
+.dcard:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(156,113,22,.16)}
+.dcard.main{background:linear-gradient(180deg,#fffaf0,#fff);border:2px solid var(--gold)}
+.dcard .ico{font-size:2rem}.dcard h3{font-size:1.15rem;margin:6px 0 2px}
+.dcard .sub{color:var(--gold-d);font-weight:700;font-size:.85rem;direction:ltr;text-align:right}
+.dcard code{display:block;direction:ltr;word-break:break-all;background:var(--cream);padding:8px;border-radius:10px;margin:10px 0;font-size:.72rem}
+.dcard .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem;margin:8px 0}
+.dcard .actions .btn{flex:1;text-align:center}
+.dcard.wide{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,#0b0b0b,#241c0a);color:#fff;border-color:var(--gold)}
+.dcard.wide h3{color:var(--gold-l);margin:0}.dcard.wide p{color:#d8cfb4;margin:4px 0 0}.dcard.wide .info{flex:1;min-width:220px}
+/* دليل المزايا */
+.guide .cat{margin-bottom:34px}.guide .cat>h3{font-size:1.35rem;display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.guide .cat>h3 span{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--ink);font-size:1.25rem}
+.guide .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.guide .feat{background:#fff;border:1px solid rgba(212,160,42,.3);border-radius:var(--r);padding:18px;animation:rise .5s both}
+.guide .feat .t{display:flex;gap:10px;align-items:center;font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:1.05rem}.guide .feat .t i{font-style:normal;font-size:1.4rem}
+.guide .feat .s{color:#4a4436;margin:8px 0 10px;font-size:.94rem}
+.guide .feat details summary{cursor:pointer;color:var(--gold-d);font-weight:700;font-size:.9rem;list-style:none}
+.guide .feat details summary::before{content:"＋ "}.guide .feat details[open] summary::before{content:"－ "}
+.guide .feat details p{margin-top:8px;font-size:.9rem;color:#3a3427;background:var(--cream);border-radius:12px;padding:12px 14px}
+@media(prefers-reduced-motion:reduce){.welcome,.stat,.card,.tablewrap,.notice,.dcard,.guide .feat,.authcard img{animation:none}}
+</style>
+</head>
+<body>
+<div id="boot" class="boot">جارٍ تهيئة لوحة التحكم…</div>
+<section id="loginScreen" class="authscreen hidden"><form class="authcard" id="loginForm"><img src="../assets/logo.png" alt=""><h1 class="brand">الزويج السوداني</h1><p class="muted">بوابة الإدارة والتحكم</p><div id="loginError" class="notice hidden"></div><label class="field"><span>البريد الإلكتروني</span><input id="email" type="email" autocomplete="username" required dir="ltr"></label><label class="field"><span>كلمة المرور</span><input id="password" type="password" autocomplete="current-password" required dir="ltr"></label><button class="btn gold" id="loginBtn" style="width:100%;margin-top:8px">تسجيل الدخول</button><button type="button" id="forgot" class="btn ghost" style="width:100%;margin-top:9px">استعادة كلمة المرور</button></form></section>
+<div id="app" class="layout hidden">
+<aside id="sidebar" class="sidebar"><div class="sidebrand"><img src="../assets/logo.png" alt="">الزويج السوداني</div><nav id="nav" class="nav"></nav><div class="sidefoot">لوحة الإدارة</div></aside>
+<div class="main"><header class="topbar"><button id="hamb" class="hamb" aria-label="القائمة">☰</button><h1 id="pageTitle">لوحة المعلومات</h1><span id="who" class="who"></span><button id="refresh" class="btn ghost sm">تحديث</button><button id="logout" class="btn ghost sm">خروج</button></header><main id="view" class="content"><div class="loading">جارٍ تحميل البيانات…</div></main><footer class="cpfoot"><img src="../assets/logo.png" alt=""><strong>الزويج السوداني • لوحة الإدارة</strong><div class="dev">BY <a href="https://2mzya.github.io" target="_blank" rel="noopener">MOHAMAD ZAHIR</a></div><p style="margin-top:6px;font-size:.82rem">© 2026 جميع الحقوق محفوظة</p></footer></div>
+</div>
+<div id="modalRoot"></div><div id="toasts" class="toastbox"></div>
+<script type="module">
+/* تشغيل اللوحة مع تشخيص واضح بدل التعليق على «جارٍ تهيئة لوحة التحكم…» */
+const boot=document.getElementById('boot');
+const stuck=()=>!boot.classList.contains('hidden')&&!boot.dataset.owned;
+const fail=(title,detail)=>{if(!stuck())return;boot.innerHTML='<div style="max-width:560px;line-height:2;padding:0 14px"><b style="font-size:1.2rem">'+title+'</b><br><span style="color:#e9dfc2;font-size:.9rem">'+(detail||'')+'</span><br><small dir="ltr" style="color:#bdb396">'+location.href+'</small></div>'};
+addEventListener('error',e=>fail('حدث خطأ في تشغيل اللوحة',String(e.message||e.error)));
+addEventListener('unhandledrejection',e=>fail('حدث خطأ في تشغيل اللوحة',String(e.reason&&e.reason.message||e.reason)));
+(async()=>{
+  try{
+    const r=await fetch('./firebase-config.js',{cache:'no-store'});
+    if(!r.ok)return fail('ملف firebase-config.js غير موجود ('+r.status+')','يجب أن تولّده خطوة النشر من GitHub Secrets داخل مجلد CP. أعد تشغيل Workflow النشر وتأكد من نجاحه.');
+    const t=await r.text();
+    if(t.indexOf('${')>-1)return fail('إعدادات Firebase غير مضافة','الملف ما زال يحتوي على القيم النائبة. أضف GitHub Secrets ثم أعد النشر.');
+  }catch(e){return fail('تعذر قراءة إعدادات Firebase',e.message)}
+  try{await import('./admin.js')}catch(e){return fail('تعذر تحميل ملفات اللوحة أو مكتبات Firebase',e.message+'<br>تأكد من الاتصال ومن عدم حظر gstatic.com.')}
+  setTimeout(()=>fail('لم تبدأ لوحة التحكم','تأكد من الاتصال بالإنترنت ومن أن النطاق مضاف في Firebase Authentication ← Settings ← Authorized domains.'),15000);
+})();
+</script>
+</body></html>
