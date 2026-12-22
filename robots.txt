@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /CP/
+
+Sitemap: https://zuwaijsudani.github.io/sitemap.xml

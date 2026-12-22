@@ -1,0 +1,42 @@
+/* الوضع الداكن للموقع ولوحة التحكم — يُفعَّل بالسمة html[data-theme=dark] (انظر theme.js) */
+.themebtn{background:transparent;border:1.5px solid rgba(212,160,42,.6);color:var(--gold-l,#f5d56b);width:40px;height:40px;border-radius:12px;font-size:1.05rem;cursor:pointer;line-height:1;display:inline-grid;place-items:center;transition:.2s;flex:0 0 auto}
+.themebtn:hover{background:rgba(212,160,42,.18)}
+html[data-theme=dark]{color-scheme:dark;--cream:#100e09;--cream2:#2a2415;--muted:#b3aa92;--line:rgba(212,160,42,.35);--shadow:0 12px 36px rgba(0,0,0,.5);--card:#1b1812;--card2:#221e12;--fg:#f3ebd3;--fg2:#d8cfb4}
+html[data-theme=dark] body,html[data-theme=dark]{background:var(--cream);color:var(--fg)}
+/* --- الموقع --- */
+html[data-theme=dark] #download,html[data-theme=dark] #faq,html[data-theme=dark] #contact{background:#15120b}
+html[data-theme=dark] .card,html[data-theme=dark] .feat,html[data-theme=dark] .pills a,html[data-theme=dark] .faq-cats button,html[data-theme=dark] .toc,html[data-theme=dark] .doc,html[data-theme=dark] .dcard,html[data-theme=dark] .guide .feat{background:var(--card);color:var(--fg);border-color:rgba(212,160,42,.4)}
+html[data-theme=dark] .card.main,html[data-theme=dark] .dcard.main{background:linear-gradient(180deg,#26210f,var(--card))}
+html[data-theme=dark] .card.wide,html[data-theme=dark] .dcard.wide{background:linear-gradient(135deg,#000,#241c0a);color:#fff}
+html[data-theme=dark] .card p,html[data-theme=dark] .feat .s,html[data-theme=dark] .faq p,html[data-theme=dark] .feat details p,html[data-theme=dark] .toc a,html[data-theme=dark] .guide .feat .s,html[data-theme=dark] .guide .feat details p{color:var(--fg2)}
+html[data-theme=dark] .card.wide p,html[data-theme=dark] .dcard.wide p{color:#d8cfb4}
+html[data-theme=dark] .faq details,html[data-theme=dark] .faq-q,html[data-theme=dark] .step,html[data-theme=dark] .box,html[data-theme=dark] details.sha code,html[data-theme=dark] .feat details p,html[data-theme=dark] .dcard code,html[data-theme=dark] .guide .feat details p{background:var(--card2);color:var(--fg)}
+html[data-theme=dark] .box.key{background:#2e2610}
+html[data-theme=dark] .step b,html[data-theme=dark] .cat>h3 span{border:1px solid rgba(212,160,42,.5)}
+html[data-theme=dark] .pills a:hover,html[data-theme=dark] .faq-cats button:hover,html[data-theme=dark] .faq-cats button.on{background:var(--gold);color:#0b0b0b}
+html[data-theme=dark] .fq-h,html[data-theme=dark] .doc .part,html[data-theme=dark] .doc h3,html[data-theme=dark] .toc b,html[data-theme=dark] .card .sub,html[data-theme=dark] .feat details summary,html[data-theme=dark] .dcard .sub{color:var(--gold-l)}
+html[data-theme=dark] th{background:var(--cream2);color:var(--fg)}
+html[data-theme=dark] td{border-top-color:#3a3220}
+html[data-theme=dark] .toc a:hover{background:var(--cream2)}
+html[data-theme=dark] .ann{color:#0b0b0b}
+/* --- لوحة التحكم --- */
+html[data-theme=dark] .authcard{background:linear-gradient(180deg,#1b1812,#15120b);color:var(--fg)}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:var(--card2);color:var(--fg);border-color:rgba(212,160,42,.4)}
+html[data-theme=dark] ::placeholder{color:#8b836d}
+html[data-theme=dark] .btn.ghost{background:var(--card2);color:var(--fg);border-color:rgba(212,160,42,.4)}
+html[data-theme=dark] .topbar .btn.ghost{background:transparent;color:var(--gold-l,#f5d56b)}
+html[data-theme=dark] .nav .btn.ghost,html[data-theme=dark] .hero .btn.ghost{background:transparent;color:var(--gold-l)}
+html[data-theme=dark] .stat,html[data-theme=dark] .tablewrap{background:var(--card);color:var(--fg)}
+html[data-theme=dark] .tbl td{border-top-color:#3a3220}
+html[data-theme=dark] .tbl th{background:var(--cream2);color:var(--fg)}
+html[data-theme=dark] .bar{background:var(--cream2)}
+html[data-theme=dark] .notice{background:#2e2610;color:var(--fg)}
+html[data-theme=dark] .pill{background:#3a3524;color:var(--fg2)}
+html[data-theme=dark] .modal{background:var(--cream);color:var(--fg)}
+html[data-theme=dark] .tabs button.active{color:var(--gold-l)}
+html[data-theme=dark] .stat .icon{background:#000}
+/* --- الدعم الفني والتواصل (الموقع) --- */
+html[data-theme=dark] .crow,html[data-theme=dark] .chatpanel,html[data-theme=dark] .msg.them{background:var(--card);color:var(--fg)}
+html[data-theme=dark] .chatbody{background:var(--cream)}
+html[data-theme=dark] .msg.me{background:#4a3a12;color:#fff}
+html[data-theme=dark] .chatform input{background:var(--card2);color:var(--fg)}

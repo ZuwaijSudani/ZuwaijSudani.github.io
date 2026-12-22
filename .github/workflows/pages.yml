@@ -1,0 +1,81 @@
+name: Deploy website and admin panel to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Inject Firebase web configuration from the FIREBASE_CONFIG secret
+        env:
+          FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re
+
+          raw = os.environ.get("FIREBASE_CONFIG", "").strip()
+          if not raw:
+            raise SystemExit("Missing GitHub Actions secret: FIREBASE_CONFIG")
+
+          # Accept either strict JSON or the JS object copied from the Firebase console
+          # (unquoted keys, single quotes, trailing commas, // comments).
+          start, end = raw.find("{"), raw.rfind("}")
+          if start < 0 or end < start:
+            raise SystemExit("FIREBASE_CONFIG must contain the firebaseConfig object { ... }")
+          body = raw[start:end + 1]
+          try:
+            config = json.loads(body)
+          except ValueError:
+            body = re.sub(r"(?m)^\s*//.*$", "", body)
+            body = re.sub(r"([{,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:", r'\1"\2":', body)
+            body = re.sub(r"'([^']*)'", r'"\1"', body)
+            body = re.sub(r",(\s*})", r"\1", body)
+            try:
+              config = json.loads(body)
+            except ValueError as e:
+              raise SystemExit("FIREBASE_CONFIG could not be parsed: " + str(e))
+
+          required = ["apiKey", "authDomain", "projectId", "storageBucket", "messagingSenderId", "appId"]
+          missing = [k for k in required if not config.get(k)]
+          if missing:
+            raise SystemExit("FIREBASE_CONFIG is missing: " + ", ".join(missing))
+
+          pathlib.Path("CP/firebase-config.js").write_text(
+            "export default " + json.dumps(config, ensure_ascii=False) + ";\n",
+            encoding="utf-8"
+          )
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
