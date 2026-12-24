@@ -1,9 +1,3 @@
-/* تواصل معنا والدعم الفني في الموقع — نفس بيانات التطبيق:
- *   settings/support        بيانات التواصل (قراءة عامة)         — يديرها المشرفون من لوحة التحكم
- *   community_links         روابط «تواصل معنا وانضم إلينا» (قراءة عامة)
- *   support_chats/{uid}     محادثة الدعم المباشرة (تتطلب تسجيل الدخول، وهي نفسها محادثة التطبيق)
- * القراءة العامة تتم عبر REST بلا تحميل مكتبة Firebase؛ والمكتبة لا تُحمَّل إلا عند فتح المحادثة.
- */
 import firebaseConfig from '../CP/firebase-config.js';
 
 const $ = (id) => document.getElementById(id);
@@ -11,7 +5,6 @@ const VER = '10.14.1';
 const CDN = `https://www.gstatic.com/firebasejs/${VER}`;
 const configured = !!(firebaseConfig && firebaseConfig.apiKey && !String(firebaseConfig.apiKey).includes('${') && firebaseConfig.projectId);
 
-/* ---------------- أدوات ---------------- */
 const el = (tag, props = {}, ...kids) => {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
@@ -23,7 +16,6 @@ const el = (tag, props = {}, ...kids) => {
   kids.flat().forEach((c) => c != null && n.append(c));
   return n;
 };
-/* روابط من بيانات المشرفين: نسمح فقط بـ http/https/tel/mailto */
 const safeUrl = (u) => {
   try {
     const x = new URL(u, location.href);
@@ -35,7 +27,6 @@ const safeUrl = (u) => {
 const digits = (s) => String(s).replace(/[^0-9]/g, '');
 const tgUrl = (v) => (/^https?:/i.test(v) ? v : 'https://t.me/' + String(v).replace('@', ''));
 
-/* قراءة مستند/مجموعة عامة عبر REST وتحويل قيم Firestore إلى JS */
 const fromValue = (v) => {
   if (!v) return null;
   if ('stringValue' in v) return v.stringValue;
@@ -52,7 +43,6 @@ const rest = async (path) => {
   return r.json();
 };
 
-/* ---------------- بيانات التواصل والروابط ---------------- */
 const LINK_ICONS = { website: '🌐', facebook_page: '📘', facebook_group: '👥', whatsapp_channel: '📢', whatsapp_group: '💬', telegram: '✈️', youtube: '▶️', instagram: '📷', tiktok: '🎵', x: '✖️', other: '🔗' };
 const LINK_LABELS = { website: 'موقع إلكتروني', facebook_page: 'صفحة فيسبوك', facebook_group: 'مجموعة فيسبوك', whatsapp_channel: 'قناة واتساب', whatsapp_group: 'مجموعة واتساب', telegram: 'تيليجرام', youtube: 'يوتيوب', instagram: 'إنستغرام', tiktok: 'تيك توك', x: 'منصة X', other: 'رابط آخر' };
 
@@ -98,12 +88,10 @@ async function loadPublic() {
       $('linksCard').hidden = false;
     }
   } catch (_) {
-    /* بلا روابط */
   }
 }
 
-/* ---------------- المحادثة المباشرة ---------------- */
-let fb = null; // {auth, db, m...}
+let fb = null; 
 async function sdk() {
   if (fb) return fb;
   const [app, authMod, fsMod] = await Promise.all([import(`${CDN}/firebase-app.js`), import(`${CDN}/firebase-auth.js`), import(`${CDN}/firebase-firestore.js`)]);

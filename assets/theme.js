@@ -1,4 +1,3 @@
-/* الوضع الداكن: يتبع النظام افتراضياً، وزر #themeBtn يحفظ اختيار الزائر (فاتح/داكن) على جهازه. يُحمَّل في <head> لتفادي الوميض. */
 (function () {
   var KEY = 'zs-theme', d = document.documentElement;
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;

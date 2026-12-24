@@ -32,8 +32,6 @@ jobs:
           if not raw:
             raise SystemExit("Missing GitHub Actions secret: FIREBASE_CONFIG")
 
-          # Accept either strict JSON or the JS object copied from the Firebase console
-          # (unquoted keys, single quotes, trailing commas, // comments).
           start, end = raw.find("{"), raw.rfind("}")
           if start < 0 or end < start:
             raise SystemExit("FIREBASE_CONFIG must contain the firebaseConfig object { ... }")

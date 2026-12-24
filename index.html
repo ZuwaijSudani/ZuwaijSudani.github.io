@@ -32,7 +32,6 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{width:min(1120px,92%);margin-inline:auto}
 h1,h2,h3{font-family:'Reem Kufi','Cairo',sans-serif;line-height:1.35}
-/* nav */
 .nav{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,160,42,.25)}
 .nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Aref Ruqaa',serif;font-size:1.5rem;color:var(--gold-l)}
@@ -41,7 +40,6 @@ h1,h2,h3{font-family:'Reem Kufi','Cairo',sans-serif;line-height:1.35}
 .nav nav a{color:#e9dfc2;padding:8px 14px;border-radius:12px;font-size:.95rem;font-weight:600;transition:.2s}
 .nav nav a:hover{background:rgba(212,160,42,.18);color:var(--gold-l)}
 @media(max-width:700px){.nav nav a:not(.keep){display:none}}
-/* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 50% -10%,rgba(212,160,42,.42),transparent 60%),radial-gradient(600px 400px at 100% 100%,rgba(215,20,26,.18),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(11,138,56,.22),transparent 60%),linear-gradient(180deg,#000,#1b1405);color:#fff;text-align:center;padding:64px 0 110px}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:26px;background:
  linear-gradient(135deg,var(--gold) 25%,transparent 25%) -13px 0,linear-gradient(225deg,var(--gold) 25%,transparent 25%) -13px 0,linear-gradient(315deg,var(--red) 25%,transparent 25%),linear-gradient(45deg,var(--red) 25%,transparent 25%);background-size:26px 26px;background-color:#050505;opacity:.9}
@@ -58,13 +56,11 @@ h1,h2,h3{font-family:'Reem Kufi','Cairo',sans-serif;line-height:1.35}
 .btn.ghost{background:transparent;color:var(--gold-l);border:1.5px solid var(--gold)}
 .btn.ghost:hover{background:rgba(212,160,42,.15)}
 .btn.dis{opacity:.55;pointer-events:none}
-/* sections */
 section{padding:72px 0}
 .sec-h{text-align:center;margin-bottom:38px}
 .sec-h h2{font-size:clamp(1.7rem,4vw,2.3rem)}
 .sec-h h2::after{content:"";display:block;width:78px;height:4px;margin:12px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--gold-l),var(--gold),var(--gold-d))}
 .sec-h p{color:var(--muted);margin-top:12px;max-width:640px;margin-inline:auto}
-/* downloads */
 #download{background:#fff}
 .dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .card{background:#fff;border:1px solid rgba(212,160,42,.35);border-radius:var(--r);padding:22px;position:relative;transition:.25s;box-shadow:0 2px 0 rgba(212,160,42,.08)}
@@ -88,7 +84,6 @@ details.sha code{display:block;direction:ltr;word-break:break-all;background:var
 .steps{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .step{background:var(--cream);border-radius:var(--r);padding:18px;border:1px dashed var(--gold)}
 .step b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--gold-l);margin-bottom:8px}
-/* features */
 .pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px}
 .pills a{padding:8px 18px;border-radius:99px;background:#fff;border:1px solid rgba(212,160,42,.5);font-weight:700;font-size:.92rem;transition:.2s}
 .pills a:hover{background:var(--ink);color:var(--gold-l)}
@@ -104,12 +99,10 @@ details.sha code{display:block;direction:ltr;word-break:break-all;background:var
 .feat details summary::before{content:"＋ "}
 .feat details[open] summary::before{content:"－ "}
 .feat details p{margin-top:8px;font-size:.92rem;color:#3a3427;background:var(--cream);border-radius:12px;padding:12px 14px}
-/* faq */
 #faq{background:#fff}
 .faq details{border:1px solid rgba(212,160,42,.35);border-radius:16px;padding:14px 18px;margin-bottom:10px;background:var(--cream)}
 .faq summary{cursor:pointer;font-weight:700}
 .faq p{margin-top:8px;color:#3a3427}
-/* footer */
 footer{background:#000;color:#bdb396;padding:36px 0 26px;text-align:center}
 footer .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:12px 0}
 footer .links a:hover{color:var(--gold-l)}
@@ -131,7 +124,6 @@ footer .links a:hover{color:var(--gold-l)}
 footer .dev{margin-top:12px}
 
 
-/* تواصل معنا والدعم الفني */
 #contact{background:#fff}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
 .cgrid .card h3{display:flex;gap:10px;align-items:center;margin:0 0 6px}
@@ -235,8 +227,6 @@ a.crow:hover{border-color:var(--gold);transform:translateX(-3px)}
 
 <script type="module" src="assets/support.js"></script>
 <script>
-/* ====== إعدادات يدوية ====== */
-/* ↓↓ رابط Google Play (التحميل والتحديث عبر Google Play فقط) ↓↓ */
 const PLAY_URL='https://play.google.com/store/apps/details?id=com.mz.ZuwaijSudani';
 const grid=document.getElementById('dlGrid');
 grid.innerHTML='<article class="card wide main reveal"><div class="ico">▶️</div><div class="info"><h3>Google Play</h3><div class="sub">Play Store</div><p>ثبّت التطبيق من المتجر الرسمي لتصلك التحديثات تلقائياً.</p></div>'+
@@ -244,7 +234,6 @@ grid.innerHTML='<article class="card wide main reveal"><div class="ico">▶️</
 const hd=document.querySelector('a.btn.gold[href="#download"]');
 if(hd){hd.href=PLAY_URL;hd.target='_blank';hd.rel='noopener';hd.textContent='▶ حمّل من Google Play'}
 
-/* ربط الموقع بـ Firebase: نص «عن التطبيق» والإعلان من settings/app (قراءة عامة عبر REST) */
 (async function(){
   try{
     const c=(await import('./CP/firebase-config.js')).default;
@@ -256,10 +245,9 @@ if(hd){hd.href=PLAY_URL;hd.target='_blank';hd.rel='noopener';hd.textContent='▶
     const about=str('aboutText');if(about){document.getElementById('aboutText').textContent=about;document.getElementById('about').hidden=false}
     let ann=str('announcement');if(bool('maintenanceMode'))ann=(str('maintenanceMessage')||'التطبيق تحت الصيانة حالياً');
     if(ann){const b=document.getElementById('annBar');b.textContent=ann;b.hidden=false}
-  }catch(e){/* بدون اتصال: تبقى القيم المضمّنة في الصفحة */}
+  }catch(e){ }
 })();
 
-/* الأسئلة الشائعة: بحث وأقسام */
 (function(){
   const q=document.getElementById('faqQ'),cats=document.getElementById('faqCats'),list=document.getElementById('faqList'),none=document.getElementById('faqNone');
   if(!q)return;let cat='all';
@@ -277,7 +265,6 @@ if(hd){hd.href=PLAY_URL;hd.target='_blank';hd.rel='noopener';hd.textContent='▶
   q.addEventListener('input',run);
   cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;cats.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));run()});
 })();
-/* ظهور تدريجي */
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else{document.documentElement.classList.remove('js')}
 </script>

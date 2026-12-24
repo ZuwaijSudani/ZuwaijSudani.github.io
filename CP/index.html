@@ -20,7 +20,6 @@
 .modalbg{position:fixed;inset:0;background:#0009;z-index:40;display:grid;place-items:center;padding:15px}.modal{background:var(--cream);border:1px solid var(--gold);border-radius:20px;width:min(700px,100%);max-height:90vh;overflow:auto;padding:20px}.modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.modalhead h3{margin:0;font:700 1.1rem 'Reem Kufi'}.close{border:0;background:transparent;font-size:1.5rem}
 @media(max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:850px){.sidebar{position:fixed;z-index:30;right:0;transform:translateX(105%);transition:.25s}.sidebar.open{transform:translateX(0)}.hamb{display:block}.content{padding:14px}.topbar{padding:0 14px}.who{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}}@media(max-width:480px){.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:11px;gap:8px}.stat .icon{width:38px;height:38px}.stat strong{font-size:1.25rem}.stat small{font-size:.72rem}.content{padding:10px}.welcome{padding:17px}.topbar h1{font-size:1rem}}
 
-/* ===== نفس هوية الصفحة الرئيسية للموقع ===== */
 :root{--gold-l:#f5d56b;--gold-d:#9c7116;--r:20px}
 html{scroll-behavior:smooth}body{line-height:1.8;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{font-family:'Reem Kufi','Cairo',sans-serif}
@@ -52,7 +51,6 @@ h1,h2,h3,h4{font-family:'Reem Kufi','Cairo',sans-serif}
 .cpfoot{background:#000;color:#bdb396;padding:30px 16px 22px;text-align:center;margin-top:30px;border-top:1px solid rgba(212,160,42,.25)}
 .cpfoot img{width:52px;height:52px;border-radius:14px;margin:0 auto 8px}.cpfoot strong{color:var(--gold-l);font-family:'Reem Kufi',sans-serif}
 .dev{direction:ltr;margin-top:8px;font-size:.95rem;letter-spacing:1px}.dev a{color:var(--gold);font-weight:800;text-decoration:underline}
-/* ملفات التحميل */
 .dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .dcard{background:#fff;border:1px solid rgba(212,160,42,.35);border-radius:var(--r);padding:20px;position:relative;transition:.25s;animation:rise .5s both}
 .dcard:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(156,113,22,.16)}
@@ -64,7 +62,6 @@ h1,h2,h3,h4{font-family:'Reem Kufi','Cairo',sans-serif}
 .dcard .actions .btn{flex:1;text-align:center}
 .dcard.wide{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,#0b0b0b,#241c0a);color:#fff;border-color:var(--gold)}
 .dcard.wide h3{color:var(--gold-l);margin:0}.dcard.wide p{color:#d8cfb4;margin:4px 0 0}.dcard.wide .info{flex:1;min-width:220px}
-/* دليل المزايا */
 .guide .cat{margin-bottom:34px}.guide .cat>h3{font-size:1.35rem;display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .guide .cat>h3 span{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--ink);font-size:1.25rem}
 .guide .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
@@ -88,7 +85,6 @@ h1,h2,h3,h4{font-family:'Reem Kufi','Cairo',sans-serif}
 </div>
 <div id="modalRoot"></div><div id="toasts" class="toastbox"></div>
 <script type="module">
-/* تشغيل اللوحة مع تشخيص واضح بدل التعليق على «جارٍ تهيئة لوحة التحكم…» */
 const boot=document.getElementById('boot');
 const stuck=()=>!boot.classList.contains('hidden')&&!boot.dataset.owned;
 const fail=(title,detail)=>{if(!stuck())return;boot.innerHTML='<div style="max-width:560px;line-height:2;padding:0 14px"><b style="font-size:1.2rem">'+title+'</b><br><span style="color:#e9dfc2;font-size:.9rem">'+(detail||'')+'</span><br><small dir="ltr" style="color:#bdb396">'+location.href+'</small></div>'};
